@@ -8,7 +8,20 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.58.1",
+    "@playwright/test": "^1.58.2",
     "@types/node": "^25.2.1"
-  }
+  },
+  "directories": {
+    "test": "tests"
+  },
+  
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mshiva-rengs/MondayInterAutomation.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mshiva-rengs/MondayInterAutomation/issues"
+  },
+  "homepage": "https://github.com/mshiva-rengs/MondayInterAutomation#readme"
 }

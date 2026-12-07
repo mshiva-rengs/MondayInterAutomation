@@ -9,7 +9,8 @@ test("Register User", async ({ page }) => {
   const registration = new RegistrationPage(page);
   await registration.registerUser(
     "John Doe",
-    " mahzztss@miho.co.za",
+    // Unique email on every run; a reused email fails with "Email Address already exist!".
+    `user${Date.now()}${Math.floor(Math.random() * 1000)}@test.com`,
     "password123",
     "10",
     "5",
@@ -25,5 +26,7 @@ test("Register User", async ({ page }) => {
     "555-1234",
   );
 
-  
+  // Check: the account was created.
+  await expect(page).toHaveURL(/\/account_created$/);
+  await expect(page.locator("h2[data-qa='account-created']")).toHaveText(/account created!/i);
 });
